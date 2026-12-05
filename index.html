@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit Tracker</title>
+</head>
+<body>
+  <header><h1>Habit Tracker</h1><p>Build better habits, one day at a time.</p></header>
+  <main>
+    <section aria-labelledby="progress-heading">
+      <h2 id="progress-heading">Today's progress</h2>
+      <p>0 of 0 habits completed</p>
+      <progress value="0" max="1" aria-label="Daily habit completion"></progress>
+    </section>
+    <section aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a habit</h2>
+      <form id="habit-form">
+        <label for="habit-name">Habit name</label>
+        <input id="habit-name" name="habit" maxlength="80" required>
+        <button type="submit" disabled>Add habit</button>
+      </form>
+      <p>Habit controls will be enabled when tracking functionality is implemented.</p>
+    </section>
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">Daily habits</h2>
+      <ul id="habit-list"></ul>
+      <p id="empty-state">No habits added yet.</p>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
