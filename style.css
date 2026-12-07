@@ -36,3 +36,7 @@ form + p, #empty-state { color: #52665b; font-size: .95rem; }
   form { grid-template-columns: 1fr; }
   form button { width: 100%; }
 }
+
+#habit-list li { padding: 8px 0; }
+#habit-list label { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+#habit-list input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; flex-shrink: 0; accent-color: #28734c; }
