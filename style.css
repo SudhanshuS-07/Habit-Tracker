@@ -40,3 +40,10 @@ form + p, #empty-state { color: #52665b; font-size: .95rem; }
 #habit-list li { padding: 8px 0; }
 #habit-list label { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
 #habit-list input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; flex-shrink: 0; accent-color: #28734c; }
+
+#habit-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #dce6df; }
+#habit-list li:last-child { border-bottom: 0; }
+#habit-list label { flex: 1 1 180px; min-width: 0; }
+.habit-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.habit-actions button { background: white; color: #23633f; border-color: #899c90; }
+.habit-actions button:last-child { color: #9b3030; }
