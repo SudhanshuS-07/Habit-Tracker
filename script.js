@@ -5,7 +5,45 @@ const empty = document.getElementById("empty-state");
 const status = document.getElementById("status");
 const progress = document.querySelector("progress");
 const summary = document.getElementById("progress-summary");
+const storageKey = "habit-tracker-v1";
+let storageWarning = "";
+function localDay(date = new Date()) {
+  return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+}
+let activeDay = localDay();
 const habits = [];
+function loadHabits() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (!saved || !Array.isArray(saved.habits)) throw new Error("Invalid saved habits");
+    for (const habit of saved.habits) {
+      if (!habit || typeof habit.name !== "string") continue;
+      const name = habit.name.trim();
+      if (!validateName(name)) habits.push({ name, done: saved.day === activeDay && habit.done === true });
+    }
+  } catch {
+    storageWarning = "Saved habits could not be loaded. Storage may be unavailable.";
+  }
+}
+function saveHabits() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ day: activeDay, habits }));
+  } catch {
+    storageWarning = "Changes could not be saved. Keep this page open to retain them.";
+  }
+  (document.getElementById("storage-note") || form.nextElementSibling).textContent = storageWarning || "Habits are saved in this browser. Completion resets each local calendar day.";
+}
+function checkDay() {
+  const today = localDay();
+  if (today === activeDay) return;
+  activeDay = today;
+  for (const habit of habits) habit.done = false;
+  render();
+  saveHabits();
+}
+
 
 function validateName(name, current = null) {
   if (!name || name.length > 80) return "Enter a habit name between 1 and 80 characters.";
@@ -24,8 +62,11 @@ function render() {
     checkbox.type = "checkbox";
     checkbox.checked = habit.done;
     checkbox.addEventListener("change", () => {
+      checkDay();
       habit.done = checkbox.checked;
-      updateProgress();
+      if (!checkbox.isConnected) render();
+      else updateProgress();
+      saveHabits();
     });
     label.append(checkbox, document.createTextNode(" " + habit.name));
     const actions = document.createElement("div");
@@ -43,8 +84,10 @@ function render() {
         status.textContent = error;
         return;
       }
+      checkDay();
       habit.name = name;
       render();
+      saveHabits();
       input.focus();
       status.textContent = "Habit renamed.";
     });
@@ -54,8 +97,10 @@ function render() {
     remove.setAttribute("aria-label", "Delete " + habit.name);
     remove.addEventListener("click", () => {
       if (!window.confirm("Delete " + habit.name + "?")) return;
+      checkDay();
       habits.splice(habits.indexOf(habit), 1);
       render();
+      saveHabits();
       input.focus();
       status.textContent = "Habit deleted.";
     });
@@ -76,6 +121,7 @@ function updateProgress() {
 
 form.addEventListener("submit", event => {
   event.preventDefault();
+  checkDay();
   const name = input.value.trim();
   const error = validateName(name);
   if (error) {
@@ -84,10 +130,17 @@ form.addEventListener("submit", event => {
   }
   habits.push({ name, done: false });
   render();
+  saveHabits();
   form.reset();
   input.focus();
   status.textContent = "Habit added.";
 });
 
+loadHabits();
 render();
+if (!storageWarning) saveHabits();
+else (document.getElementById("storage-note") || form.nextElementSibling).textContent = storageWarning;
+window.addEventListener("focus", checkDay);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkDay(); });
+setInterval(checkDay, 30000);
 form.querySelector("button").disabled = false;
