@@ -47,3 +47,10 @@ form + p, #empty-state { color: #52665b; font-size: .95rem; }
 .habit-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .habit-actions button { background: white; color: #23633f; border-color: #899c90; }
 .habit-actions button:last-child { color: #9b3030; }
+
+#habit-list li.completed label { text-decoration: line-through; color: #52665b; }
+@media (max-width: 420px) {
+  #habit-list li { align-items: stretch; }
+  .habit-actions { width: 100%; }
+  .habit-actions button { flex: 1 1 0; }
+}
