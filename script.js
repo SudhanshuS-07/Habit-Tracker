@@ -61,9 +61,11 @@ function render() {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = habit.done;
+    item.classList.toggle("completed", habit.done);
     checkbox.addEventListener("change", () => {
       checkDay();
       habit.done = checkbox.checked;
+      item.classList.toggle("completed", habit.done);
       if (!checkbox.isConnected) render();
       else updateProgress();
       saveHabits();
@@ -114,7 +116,10 @@ function render() {
 
 function updateProgress() {
   const completed = habits.filter(habit => habit.done).length;
-  summary.textContent = completed + " of " + habits.length + " habits completed";
+  const remaining = habits.length - completed;
+  const percent = habits.length ? Math.round(completed / habits.length * 100) : 0;
+  const message = !habits.length ? "Add a habit to get started." : remaining === 0 ? "All done for today!" : "Keep going!";
+  summary.textContent = completed + " of " + habits.length + " habits completed (" + percent + "%). " + remaining + " remaining. " + message;
   progress.max = habits.length || 1;
   progress.value = completed;
 }
