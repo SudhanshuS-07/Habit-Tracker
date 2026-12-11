@@ -54,3 +54,37 @@ form + p, #empty-state { color: #52665b; font-size: .95rem; }
   .habit-actions { width: 100%; }
   .habit-actions button { flex: 1 1 0; }
 }
+
+/* Dashboard theme */
+:root {
+  --ink: #142b2a;
+  --muted: #52665f;
+  --accent: #17664e;
+  --line: #dce6df;
+  color: var(--ink);
+  background: #edf3ef;
+}
+body { padding: 24px clamp(16px, 5vw, 64px) 40px; }
+header, main, footer { max-width: 1080px; margin-inline: auto; }
+.dashboard-header { padding: 0 0 24px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: -.025em; }
+.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--accent); color: white; }
+.intro { margin-top: 36px; }
+.eyebrow { font-size: .72rem; font-weight: 750; letter-spacing: .14em; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.055em; line-height: 1.12; }
+main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+section { border-radius: 22px; padding: clamp(20px, 3vw, 30px); box-shadow: 0 8px 24px #142b2a08; min-width: 0; }
+.progress-card { background: #163c33; color: #fff; border-color: #163c33; }
+.progress-card h2 { color: #c4e4d3; font-size: .9rem; }
+#progress-summary { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 650; margin-block: 14px; }
+progress { display: block; appearance: none; border: 0; border-radius: 20px; overflow: hidden; background: #36594f; }
+progress::-webkit-progress-bar { background: #36594f; }
+progress::-webkit-progress-value { background: #a7e4b9; border-radius: 20px; }
+progress::-moz-progress-bar { background: #a7e4b9; border-radius: 20px; }
+.list-card { grid-column: 1 / -1; }
+#habit-list li { padding: 16px 12px; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; }
+#habit-list li:last-child { border-bottom: 1px solid var(--line); }
+#habit-list li.completed { background: #eef6f0; }
+#empty-state { padding: 24px; border: 1px dashed #a6b9ac; border-radius: 12px; text-align: center; }
+footer { color: var(--muted); font-size: .85rem; padding-top: 24px; }
+@media (max-width: 720px) { main { grid-template-columns: minmax(0, 1fr); } .intro { margin-top: 24px; } }
