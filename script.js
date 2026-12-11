@@ -30,6 +30,7 @@ function loadHabits() {
 function saveHabits() {
   try {
     localStorage.setItem(storageKey, JSON.stringify({ day: activeDay, habits }));
+    storageWarning = "";
   } catch {
     storageWarning = "Changes could not be saved. Keep this page open to retain them.";
   }
@@ -63,8 +64,9 @@ function render() {
     checkbox.checked = habit.done;
     item.classList.toggle("completed", habit.done);
     checkbox.addEventListener("change", () => {
+      const nextDone = checkbox.checked;
       checkDay();
-      habit.done = checkbox.checked;
+      habit.done = nextDone;
       item.classList.toggle("completed", habit.done);
       if (!checkbox.isConnected) render();
       else updateProgress();
@@ -114,10 +116,14 @@ function render() {
   updateProgress();
 }
 
+function getDailyStats(items) {
+  const total = items.length;
+  const completed = items.filter(habit => habit.done).length;
+  return { total, completed, remaining: total - completed, percent: total ? Math.round(completed / total * 100) : 0 };
+}
+
 function updateProgress() {
-  const completed = habits.filter(habit => habit.done).length;
-  const remaining = habits.length - completed;
-  const percent = habits.length ? Math.round(completed / habits.length * 100) : 0;
+  const { completed, remaining, percent } = getDailyStats(habits);
   const message = !habits.length ? "Add a habit to get started." : remaining === 0 ? "All done for today!" : "Keep going!";
   summary.textContent = completed + " of " + habits.length + " habits completed (" + percent + "%). " + remaining + " remaining. " + message;
   progress.max = habits.length || 1;
