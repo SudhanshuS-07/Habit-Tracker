@@ -7,14 +7,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><h1>Habit Tracker</h1><p>Build better habits, one day at a time.</p></header>
+  <header class="dashboard-header"><div class="brand"><span class="brand-mark" aria-hidden="true">✓</span><span>Habit Tracker</span></div><div class="intro"><p class="eyebrow">YOUR DAILY ROUTINE</p><h1>Small steps. Better days.</h1><p>Build better habits, one day at a time.</p></div></header>
   <main>
-    <section aria-labelledby="progress-heading">
+    <section class="progress-card" aria-labelledby="progress-heading">
       <h2 id="progress-heading">Today's progress</h2>
       <p id="progress-summary" aria-live="polite">0 of 0 habits completed</p>
       <progress value="0" max="1" aria-label="Daily habit completion"></progress>
     </section>
-    <section aria-labelledby="add-heading">
+    <section class="add-card" aria-labelledby="add-heading">
       <h2 id="add-heading">Add a habit</h2>
       <form id="habit-form">
         <label for="habit-name">Habit name</label>
@@ -23,13 +23,14 @@
       </form>
       <p id="storage-note" role="status">Habits are saved in this browser. Completion resets each local calendar day.</p>
     </section>
-    <section aria-labelledby="list-heading">
+    <section class="list-card" aria-labelledby="list-heading">
       <h2 id="list-heading">Daily habits</h2>
       <ul id="habit-list"></ul>
       <p id="empty-state">No habits added yet.</p>
       <p id="status" role="status"></p>
     </section>
   </main>
+  <footer>Habit Tracker · Your progress stays on this device.</footer>
   <script src="script.js"></script>
 </body>
 </html>
