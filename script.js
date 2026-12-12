@@ -12,17 +12,24 @@ function localDay(date = new Date()) {
 }
 let activeDay = localDay();
 const habits = [];
+function decodeHabits(raw, day) {
+  const saved = JSON.parse(raw);
+  if (!saved || !Array.isArray(saved.habits)) throw new Error("Invalid saved habits");
+  const seen = new Set();
+  return saved.habits.flatMap(habit => {
+    if (!habit || typeof habit.name !== "string") return [];
+    const name = habit.name.trim();
+    const key = name.toLowerCase();
+    if (!name || name.length > 80 || seen.has(key)) return [];
+    seen.add(key);
+    return [{ name, done: saved.day === day && habit.done === true }];
+  });
+}
 function loadHabits() {
   try {
     const raw = localStorage.getItem(storageKey);
     if (!raw) return;
-    const saved = JSON.parse(raw);
-    if (!saved || !Array.isArray(saved.habits)) throw new Error("Invalid saved habits");
-    for (const habit of saved.habits) {
-      if (!habit || typeof habit.name !== "string") continue;
-      const name = habit.name.trim();
-      if (!validateName(name)) habits.push({ name, done: saved.day === activeDay && habit.done === true });
-    }
+    habits.push(...decodeHabits(raw, activeDay));
   } catch {
     storageWarning = "Saved habits could not be loaded. Storage may be unavailable.";
   }
@@ -39,9 +46,12 @@ function saveHabits() {
 function checkDay() {
   const today = localDay();
   if (today === activeDay) return;
+  const focused = document.activeElement;
+  const focusedIndex = Array.from(list.querySelectorAll("input, button")).indexOf(focused);
   activeDay = today;
   for (const habit of habits) habit.done = false;
   render();
+  if (focusedIndex >= 0) list.querySelectorAll("input, button")[focusedIndex]?.focus();
   saveHabits();
 }
 
