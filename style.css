@@ -88,3 +88,9 @@ progress::-moz-progress-bar { background: #a7e4b9; border-radius: 20px; }
 #empty-state { padding: 24px; border: 1px dashed #a6b9ac; border-radius: 12px; text-align: center; }
 footer { color: var(--muted); font-size: .85rem; padding-top: 24px; }
 @media (max-width: 720px) { main { grid-template-columns: minmax(0, 1fr); } .intro { margin-top: 24px; } }
+
+/* Final interaction refinements */
+button:not(:disabled):hover { filter: brightness(.94); }
+#habit-list li:focus-within { border-color: var(--accent); }
+#status:not(:empty) { padding: 10px 12px; background: #edf3ef; border-radius: 8px; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) { button { transition: filter 120ms ease; } }
